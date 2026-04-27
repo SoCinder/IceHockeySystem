@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Player Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h2>🧍 Player Management</h2>
+
+    <!-- Add/Edit Form -->
+    <form th:action="@{/players}" th:object="${player}" method="post">
+        <!-- Only render hidden id when editing -->
+        <input type="hidden" th:if="${player.id}" th:field="*{id}" />
+
+        <label>First Name:</label>
+        <input type="text" th:field="*{firstName}" /><br/>
+
+        <label>Last Name:</label>
+        <input type="text" th:field="*{lastName}" /><br/>
+
+        <label>Position:</label>
+        <input type="text" th:field="*{position}" /><br/>
+
+        <label>Jersey Number:</label>
+        <input type="text" th:field="*{jerseyNumber}" /><br/>
+
+        <label>Age:</label>
+        <input type="text" th:field="*{age}" /><br/>
+
+        <label>Team:</label>
+        <select th:field="*{teamId}">
+            <option th:each="team : ${teams}" th:value="${team.id}" th:text="${team.name}"></option>
+        </select><br/>
+
+        <button type="submit">Save Player</button>
+    </form>
+
+    <hr/>
+
+    <!-- Player List -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Jersey #</th>
+                <th>Age</th>
+                <th>Team ID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="player : ${players}">
+                <td th:text="${player.firstName} + ' ' + ${player.lastName}"></td>
+                <td th:text="${player.position}"></td>
+                <td th:text="${player.jerseyNumber}"></td>
+                <td th:text="${player.age}"></td>
+                <td th:text="${player.teamId}"></td>
+                <td>
+                    <a th:href="@{/players/edit/{id}(id=${player.id})}">Edit</a>
+                    <a th:href="@{/players/delete/{id}(id=${player.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

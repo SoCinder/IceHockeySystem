@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Matches</title>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<h1>Matches</h1>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Home</th>
+        <th>Away</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Score</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${matches}">
+        <td th:text="${m.homeTeam}"></td>
+        <td th:text="${m.awayTeam}"></td>
+        <td th:text="${m.matchDate}"></td>
+        <td th:text="${m.location}"></td>
+        <td th:text="${m.homeScore} + ' - ' + ${m.awayScore}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

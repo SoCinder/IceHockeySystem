@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Team Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h2>🏒 Team Management</h2>
+
+    <!-- Add/Edit Form -->
+    <form th:action="@{/teams}" th:object="${team}" method="post">
+        <!-- Only render hidden id when editing -->
+        <input type="hidden" th:if="${team.id}" th:field="*{id}" />
+
+        <label>Team Name:</label>
+        <input type="text" th:field="*{name}" /><br/>
+
+        <label>City:</label>
+        <input type="text" th:field="*{city}" /><br/>
+
+        <label>Founded:</label>
+        <input type="text" th:field="*{founded}" /><br/>
+
+        <label>Coach Name:</label>
+        <input type="text" th:field="*{coachName}" /><br/>
+
+        <button type="submit">Save Team</button>
+    </form>
+
+    <hr/>
+
+    <!-- Team List -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Founded</th>
+                <th>Coach</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="team : ${teams}">
+                <td th:text="${team.name}"></td>
+                <td th:text="${team.city}"></td>
+                <td th:text="${team.founded}"></td>
+                <td th:text="${team.coachName}"></td>
+                <td>
+                    <a th:href="@{/teams/edit/{id}(id=${team.id})}">Edit</a>
+                    <a th:href="@{/teams/delete/{id}(id=${team.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
